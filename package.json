@@ -1,0 +1,62 @@
+{
+  "name": "mockaa",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "cross-env NODE_OPTIONS=--max-http-header-size=65536 vite",
+    "app": "concurrently -k \"cross-env NODE_OPTIONS=--max-http-header-size=65536 vite\" \"wait-on tcp:3030 && cross-env VITE_DEV_URL=http://localhost:3030 electron .\"",
+    "build": "tsc && vite build",
+    "start": "electron .",
+    "preview": "vite preview",
+    "dist:mac": "npm run build && electron-builder --mac --x64 --arm64"
+  },
+  "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "concurrently": "^10.1.0",
+    "cross-env": "^10.1.0",
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.4",
+    "wait-on": "^9.5.1"
+  },
+  "main": "electron/main.cjs",
+  "productName": "Mockaa",
+  "build": {
+    "appId": "co.zaane.mockaa",
+    "productName": "Mockaa",
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "dist/**",
+      "electron/**",
+      "package.json"
+    ],
+    "mac": {
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "x64",
+            "arm64"
+          ]
+        }
+      ],
+      "category": "public.app-category.graphics-design",
+      "icon": "build/icon.png",
+      "identity": null
+    },
+    "dmg": {
+      "artifactName": "Mockaa-${version}-${arch}.${ext}"
+    }
+  }
+}
