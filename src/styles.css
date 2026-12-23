@@ -303,3 +303,5 @@ input[type='range'] { width: 100%; accent-color: var(--accent); margin: 0; heigh
 .panel::-webkit-scrollbar { width: 8px; }
 .panel::-webkit-scrollbar-thumb { background: var(--line); border-radius: 4px; border: 2px solid var(--panel); }
 .panel::-webkit-scrollbar-track { background: transparent; }
+.capture-empty-actions { display: flex; gap: 8px; justify-content: center; margin-top: 18px; }
+.capture-empty-actions a.btn { text-decoration: none; }

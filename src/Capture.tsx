@@ -196,11 +196,15 @@ export default function Capture(props: {
       <div className="capture-stage" ref={stageRef}>
         {!desktop ? (
           <div className="capture-empty">
-            <h2>Loading websites needs the desktop app</h2>
+            <h2>Website capture is in the Mac app</h2>
             <p>
-              Browsers block one page from screenshotting another, so this runs inside the desktop version.
-              Start it with <code>npm run app</code> in the project folder.
+              Browsers don't let one site take screenshots of another, so live capture only works in Mockaa for Mac.
+              In the browser, take a screenshot of the page and upload it instead.
             </p>
+            <div className="capture-empty-actions">
+              <a className="btn primary" href="/#mac" target="_blank" rel="noreferrer">Get the Mac app</a>
+              <button className="btn" onClick={onClose}>Upload a screenshot</button>
+            </div>
           </div>
         ) : (
           <>
