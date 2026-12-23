@@ -678,6 +678,12 @@ export default function App() {
                 <AngleTile key={a.name} a={a} s={s} onPick={() => setS((p) => ({ ...p, tilt: a.tilt, turn: a.turn, rotate: a.spin, depth: a.depth }))} />
               ))}
             </div>
+            <div className="angle-label angle-row">
+              Fine-tune
+              <button className="link" onClick={() => setS((p) => ({ ...p, tilt: 0, turn: 0, rotate: 0, depth: 0.5, thickness: 1 }))}>
+                Reset
+              </button>
+            </div>
             <Range label="Turn left / right" value={s.turn} min={-80} max={80} onChange={(v) => set('turn', v)} fmt={(v) => `${v}°`} />
             <Range label="Tilt back / forward" value={s.tilt} min={-80} max={80} onChange={(v) => set('tilt', v)} fmt={(v) => `${v}°`} />
             <Range label="Rotate" value={s.rotate} min={-180} max={180} onChange={(v) => set('rotate', v)} fmt={(v) => `${v}°`} />
