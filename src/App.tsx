@@ -542,7 +542,7 @@ export default function App() {
     <div className="app">
       <header className="topbar">
         <div className="brand">
-          <span className="logo" />
+          <span className="logo"><i /><i /><i /><i /></span>
           Mockaa
         </div>
         <div className="top-actions">
@@ -856,9 +856,19 @@ function ThemeButton() {
     const meta = document.querySelector('meta[name="theme-color"]')
     if (meta) meta.setAttribute('content', theme === 'light' ? '#ffffff' : '#0b0b0d')
   }, [theme])
+  const ref = useRef<HTMLButtonElement>(null)
+  useEffect(() => {
+    // Expose the top bar height so the phone layout can pin the preview right under it.
+    const bar = ref.current?.closest('.topbar') as HTMLElement | null
+    if (!bar) return
+    const ro = new ResizeObserver(() => document.documentElement.style.setProperty('--topbar-h', `${bar.offsetHeight}px`))
+    ro.observe(bar)
+    return () => ro.disconnect()
+  }, [])
   const next = theme === 'light' ? 'dark' : 'light'
   return (
     <button
+      ref={ref}
       className="btn ghost sm theme-btn"
       title={`Switch to ${next} mode`}
       aria-label={`Switch to ${next} mode`}
