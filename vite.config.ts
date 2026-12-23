@@ -1,8 +1,10 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
+import { resolve } from 'path'
 
 export default defineConfig({
   base: './',
   plugins: [react()],
+  build: { rollupOptions: { input: { landing: resolve(__dirname, 'index.html'), app: resolve(__dirname, 'app.html') } } },
   server: { port: 3030, watch: { ignored: ['**/release/**', '**/build/**', '**/screenshots/**'] } },
 })

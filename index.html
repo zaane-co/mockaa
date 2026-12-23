@@ -3,21 +3,148 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Mockaa: device mockups from your screenshots</title>
+    <meta name="description" content="Put your screenshots on 163 real phones, tablets, laptops, monitors and watches. Any angle, transparent PNG, free in your browser and on Mac." />
     <meta name="theme-color" content="#0b0b0d" />
-    <meta name="apple-mobile-web-app-capable" content="yes" />
-    <meta name="mobile-web-app-capable" content="yes" />
+    <meta property="og:title" content="Mockaa: device mockups from your screenshots" />
+    <meta property="og:description" content="163 real devices, 3D angles, transparent PNG export. Free in your browser and on Mac." />
+    <meta property="og:image" content="/landing/editor.png" />
     <meta name="apple-mobile-web-app-title" content="Mockaa" />
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-    <link rel="manifest" href="./manifest.webmanifest" />
-    <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect x='8' y='2' width='16' height='28' rx='4' fill='%235b5bf7'/></svg>" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@500;700;800&family=Space+Grotesk:wght@500;700&family=Montserrat:wght@500;700;800&family=Playfair+Display:wght@500;700;800&display=swap" rel="stylesheet" />
-    <title>Mockaa</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/src/landing.css" />
   </head>
   <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
+    <header class="nav">
+      <a class="brand" href="/"><span class="logo"></span>Mockaa</a>
+      <nav class="links">
+        <a href="#features">Features</a>
+        <a href="#devices">Devices</a>
+        <a href="#mac">Mac app</a>
+      </nav>
+      <a class="btn primary sm" href="/app">Open Mockaa</a>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-copy">
+          <span class="pill">Free · in your browser and on Mac</span>
+          <h1>Put your screens on real devices.</h1>
+          <p class="lead">
+            Drop in a screenshot and Mockaa puts it on a real phone, tablet, laptop, monitor or watch.
+            Turn it to any angle and download a clean, transparent PNG.
+          </p>
+          <div class="ctas">
+            <a class="btn primary" href="/app">Open Mockaa</a>
+            <a class="btn ghost" href="#mac">Get the Mac app</a>
+          </div>
+          <ul class="facts">
+            <li><strong>163</strong> real devices</li>
+            <li><strong>3D</strong> angles</li>
+            <li><strong>No</strong> sign-up</li>
+          </ul>
+        </div>
+        <div class="hero-art">
+          <div class="glow"></div>
+          <img src="/landing/hero-phone.png" alt="A website screenshot on an iPhone 17 Pro, tilted in 3D, made with Mockaa" width="662" height="1400" />
+        </div>
+      </section>
+
+      <section id="features" class="section">
+        <h2>Everything a mockup needs, nothing it doesn't</h2>
+        <div class="grid">
+          <article class="card">
+            <svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2.5" /><path d="M11 5h2" /></svg>
+            <h3>Real hardware</h3>
+            <p>True proportions, corners, cutouts, buttons and factory colours for every model. No logos, just the device.</p>
+          </article>
+          <article class="card">
+            <svg viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z" /><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5" /></svg>
+            <h3>Any angle</h3>
+            <p>Drag to turn the device in 3D, or pick a perspective or isometric preset. Double-click to face it forward again.</p>
+          </article>
+          <article class="card">
+            <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2" /><path d="M3 9h18M7 6.5h.01M10 6.5h.01" /></svg>
+            <h3>Capture live websites</h3>
+            <p>In the Mac app, type a web address and Mockaa loads it at the device's real size, including the full page.</p>
+          </article>
+          <article class="card">
+            <svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5" /><path d="M4 17v3h16v-3" /></svg>
+            <h3>Clean export</h3>
+            <p>Transparent PNG cropped to the device, or JPG, at 1x, 2x or 3x. Copy it straight to your clipboard.</p>
+          </article>
+          <article class="card">
+            <svg viewBox="0 0 24 24"><rect x="2" y="7" width="7" height="13" rx="1.5" /><rect x="10" y="4" width="12" height="9" rx="1.5" /><path d="M14 16h4M16 13v3" /></svg>
+            <h3>Up to three devices</h3>
+            <p>Show a phone, a tablet and a laptop side by side, each with its own screen, and turn them together.</p>
+          </article>
+          <article class="card">
+            <svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z" /></svg>
+            <h3>Saved styles</h3>
+            <p>Save a look you like and reuse it on the next screenshot. Undo and redo everything as you go.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section showcase">
+        <h2>One screen, no learning curve</h2>
+        <p class="sub">Pick a device, add your screenshot, set the angle, download. That's the whole workflow.</p>
+        <div class="window">
+          <div class="window-bar"><span></span><span></span><span></span></div>
+          <img src="/landing/editor.png" alt="The Mockaa editor with an iPhone 17 Pro mockup" width="1440" height="900" loading="lazy" />
+        </div>
+      </section>
+
+      <section id="devices" class="section">
+        <h2>163 devices people actually use</h2>
+        <p class="sub">From the newest flagships to the phones most of your users really have, including Tecno, Infinix and itel.</p>
+        <div class="counts">
+          <div><strong>105</strong><span>Phones</span></div>
+          <div><strong>17</strong><span>Tablets</span></div>
+          <div><strong>17</strong><span>Laptops</span></div>
+          <div><strong>9</strong><span>Monitors</span></div>
+          <div><strong>15</strong><span>Watches</span></div>
+        </div>
+        <ul class="brands">
+          <li>Apple</li><li>Samsung</li><li>Google</li><li>Tecno</li><li>Infinix</li><li>itel</li><li>Xiaomi</li>
+          <li>OnePlus</li><li>Nothing</li><li>Oppo</li><li>vivo</li><li>realme</li><li>Huawei</li><li>Motorola</li>
+          <li>Microsoft</li><li>Dell</li><li>HP</li><li>Lenovo</li><li>ASUS</li><li>Razer</li><li>LG</li><li>Garmin</li><li>Amazfit</li>
+        </ul>
+      </section>
+
+      <section id="mac" class="section mac">
+        <div class="mac-copy">
+          <h2>Get Mockaa for Mac</h2>
+          <p class="sub">The Mac app adds live website capture. Pick the version for your Mac's chip.</p>
+          <div class="ctas">
+            <a class="btn primary" href="https://github.com/zaane-co/mockaa-releases/releases/latest/download/Mockaa-0.1.0-arm64.dmg">Apple Silicon (M1 and later)</a>
+            <a class="btn ghost" href="https://github.com/zaane-co/mockaa-releases/releases/latest/download/Mockaa-0.1.0-x64.dmg">Intel Mac</a>
+          </div>
+          <p class="note">
+            Not sure which? Open the Apple menu, then About This Mac. "Chip: Apple M" means Apple Silicon.
+            On first open, approve Mockaa in System Settings, Privacy &amp; Security.
+          </p>
+        </div>
+        <div class="mac-copy">
+          <h2>On iPhone and iPad</h2>
+          <p class="sub">Open Mockaa in Safari, tap Share, then Add to Home Screen. It opens full screen like an app.</p>
+          <div class="ctas"><a class="btn ghost" href="/app">Open in the browser</a></div>
+        </div>
+      </section>
+
+      <section class="section final">
+        <h2>Make your first mockup in under a minute</h2>
+        <a class="btn primary" href="/app">Open Mockaa</a>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <span class="brand"><span class="logo"></span>Mockaa</span>
+      <span>Made by <a href="https://zaane.co">Zaane</a></span>
+    </footer>
   </body>
 </html>

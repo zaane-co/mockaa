@@ -22,8 +22,8 @@ function createWindow() {
       nodeIntegration: false,
     },
   })
-  if (process.env.VITE_DEV_URL) win.loadURL(process.env.VITE_DEV_URL)
-  else win.loadFile(path.join(__dirname, '..', 'dist', 'index.html'))
+  if (process.env.VITE_DEV_URL) win.loadURL(process.env.VITE_DEV_URL + '/app.html')
+  else win.loadFile(path.join(__dirname, '..', 'dist', 'app.html'))
   win.webContents.setWindowOpenHandler(({ url }) => {
     shell.openExternal(url)
     return { action: 'deny' }
