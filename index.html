@@ -1,11 +1,11 @@
 <!doctype html>
-<html lang="en" data-theme="light">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>Mockaa: your screenshots, on every device</title>
-    <meta name="description" content="A mockup studio for your app and website screenshots. 163 real phones, tablets, laptops, monitors and watches, at any angle. Free in your browser and on Mac." />
-    <meta name="theme-color" content="#fbfbfc" />
+    <meta name="description" content="Mockaa puts your app and website screenshots on 163 real phones, tablets, laptops, monitors and watches, at any angle. Free in your browser and on Mac." />
+    <meta name="theme-color" content="#eeeff2" />
     <meta property="og:title" content="Mockaa: your screenshots, on every device" />
     <meta property="og:description" content="163 real devices, any angle, clean PNG export. Free in your browser and on Mac." />
     <meta property="og:image" content="/landing/editor.png" />
@@ -15,14 +15,10 @@
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect x='8' y='2' width='16' height='28' rx='4' fill='%235b5bf7'/></svg>" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-    <script>
-      try { const t = localStorage.getItem('mockaa-theme') || 'light'; const d = t === 'dark' || (t === 'system' && matchMedia('(prefers-color-scheme: dark)').matches); document.documentElement.dataset.theme = d ? 'dark' : 'light'; } catch (e) {}
-    </script>
-    <link rel="stylesheet" href="/src/landing.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/src/home.css" />
   </head>
   <body>
-    <!-- SVG sprite -->
     <svg width="0" height="0" style="position:absolute" aria-hidden="true">
       <symbol id="i-phone" viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.6" /><path d="M10.5 5.2h3" /></symbol>
       <symbol id="i-tablet" viewBox="0 0 24 24"><rect x="4.5" y="2.5" width="15" height="19" rx="2.2" /><path d="M11 18.5h2" /></symbol>
@@ -34,417 +30,473 @@
       <symbol id="i-cube" viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z" /><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5" /></symbol>
       <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5" /><path d="M5 19h14" /></symbol>
       <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" /></symbol>
+      <symbol id="i-check-c" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" /><path d="M8.5 12.2l2.4 2.4 4.6-4.8" /></symbol>
       <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" /></symbol>
+      <symbol id="i-arrow-ur" viewBox="0 0 24 24"><path d="M8 16L16 8M9.5 8H16v6.5" /></symbol>
       <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" /></symbol>
       <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2" /><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" /></symbol>
-      <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" /><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4L6 18M18 6l1.4-1.4" /></symbol>
-      <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z" /></symbol>
-      <symbol id="i-system" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="1.6" /><path d="M9 20h6M12 16v4" /></symbol>
       <symbol id="i-file" viewBox="0 0 24 24"><path d="M7 3h7l5 5v13H7z" /><path d="M14 3v5h5" /></symbol>
-      <symbol id="i-person" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.5" /><path d="M5 20a7 7 0 0 1 14 0" /></symbol>
       <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 14L4 9l5-5" /><path d="M4 9h10a6 6 0 0 1 0 12h-3" /></symbol>
+      <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z" /><path d="M19 16l.7 1.8 1.8.7-1.8.7L19 21l-.7-1.8-1.8-.7 1.8-.7z" /></symbol>
+      <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6" /><path d="M20 20l-4.5-4.5" /></symbol>
+      <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5z" /><path d="M3 13l9 5 9-5" /></symbol>
+      <symbol id="i-zap" viewBox="0 0 24 24"><path d="M13 2.5L4.5 13.5H12l-1 8 8.5-11H12z" /></symbol>
+      <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2" /></symbol>
+      <symbol id="i-history" viewBox="0 0 24 24"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1L3.5 8.5" /><path d="M3.5 3.5v5h5M12 7.5V12l3 2" /></symbol>
+      <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7.5 3v5.5c0 4.6-3.2 8.3-7.5 9.5-4.3-1.2-7.5-4.9-7.5-9.5V6z" /><path d="M9 12l2 2 4-4" /></symbol>
+      <symbol id="i-eye-off" viewBox="0 0 24 24"><path d="M3 3l18 18" /><path d="M10.6 5.1A9.7 9.7 0 0 1 12 5c5 0 8.5 4.5 9.5 7-.4 1-1.2 2.3-2.4 3.5M6.6 6.6C4.6 7.9 3.2 10 2.5 12c1 2.5 4.5 7 9.5 7 1.8 0 3.4-.6 4.8-1.4" /><path d="M9.9 10a3 3 0 0 0 4.2 4.2" /></symbol>
+      <symbol id="i-person" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.5" /><path d="M5 20a7 7 0 0 1 14 0" /></symbol>
+      <symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.2 0 1.8-.8 1.8-1.7 0-1.3-1-1.5-1-2.6 0-1 .8-1.7 1.8-1.7H17a4 4 0 0 0 4-4C21 6.6 17 3 12 3z" /><circle cx="7.5" cy="11" r="1" /><circle cx="10" cy="7" r="1" /><circle cx="15" cy="7" r="1" /></symbol>
+      <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2" /><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8" /></symbol>
+      <symbol id="i-github" viewBox="0 0 24 24"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21" /></symbol>
     </svg>
 
-    <div class="wrap">
-      <header class="nav">
-        <a class="brand" href="/"><span class="mark"></span>Mockaa</a>
-        <nav class="nav-mid">
-          <a href="#how">How it works</a>
-          <a href="#download">Download</a>
-          <a href="#faq">FAQ</a>
-        </nav>
-        <div class="nav-right">
-          <a class="nav-link" href="/app">Open editor</a>
-          <a class="btn dark sm" href="/app">Start free</a>
-        </div>
-      </header>
+    <header class="nav">
+      <div class="wrap nav-in">
+        <a class="logo" href="/"><span class="logo-mark"><i></i><i></i><i></i><i></i></span>Mockaa</a>
+        <nav class="nav-mid"><a href="#product">Product</a><a href="#uses">Use cases</a><a href="#devices">Devices</a><a href="#pricing">Pricing</a></nav>
+        <div class="nav-right"><a class="nav-link" href="/app">Open editor</a><a class="btn dark sm" href="/app">Start free</a></div>
+      </div>
+    </header>
 
+    <main class="wrap rails">
       <!-- HERO -->
       <section class="hero">
-        <h1 class="reveal">Your screenshots,<br />on every device.</h1>
-        <p class="hero-sub reveal">A mockup studio for your app and website screenshots. Real phones, tablets, laptops and watches, at any angle, in one place.</p>
-        <a class="cta-pill reveal" href="/app">
-          <span class="chips">
-            <span class="chip-ic"><svg><use href="#i-phone" /></svg></span>
-            <span class="chip-ic"><svg><use href="#i-tablet" /></svg></span>
-            <span class="chip-ic"><svg><use href="#i-laptop" /></svg></span>
-            <span class="chip-ic"><svg><use href="#i-monitor" /></svg></span>
-            <span class="chip-ic"><svg><use href="#i-watch" /></svg></span>
-          </span>
-          Make your first mockup
-          <svg class="arr"><use href="#i-arrow" /></svg>
-        </a>
-        <p class="hero-note reveal">Free in your browser. No sign-up.</p>
+        <a class="pill-new up" href="#pricing"><b>New</b>The Mac app is out<svg><use href="#i-arrow" /></svg></a>
+        <h1 class="up d1">Drop a screenshot.<br />Pick a device.<br />Mockaa does the rest.</h1>
+        <p class="hero-sub up d2">Mockaa puts your app and website screenshots on 163 real phones, tablets, laptops, monitors and watches, at any angle, and exports a clean image in seconds.</p>
+        <div class="hero-ctas up d3">
+          <a class="btn dark" href="/app">Open the editor<svg><use href="#i-arrow" /></svg></a>
+          <a class="btn light" href="#pricing">Download for Mac</a>
+        </div>
+        <div class="trust up d4">
+          <span class="dots3"><i><svg><use href="#i-phone" /></svg></i><i><svg><use href="#i-laptop" /></svg></i><i><svg><use href="#i-watch" /></svg></i></span>
+          163 devices from 24 brands, free to use
+        </div>
       </section>
-    </div>
 
-    <div class="wrap">
-      <div class="sky hero-sky reveal">
-        <div class="clouds"><i></i><i></i><i></i><i></i><i></i><i></i></div>
-
-        <div class="win win-back">
-          <div class="win-bar"><span class="dots"><b></b><b></b><b></b></span><span class="win-title">Client site</span></div>
-        </div>
-
-        <div class="win win-front">
-          <div class="win-bar"><span class="dots"><b></b><b></b><b></b></span><span class="win-title">Mockaa</span><span class="win-chip">iPhone 17 Pro</span></div>
-          <img src="/landing/editor.png" alt="The Mockaa editor with a website screenshot on an iPhone 17 Pro, tilted overhead" width="1440" height="900" />
-        </div>
-
-        <div class="float-card" data-seq>
-          <div class="fc-head"><span class="brand sm"><span class="mark"></span>Mockaa</span><span class="live"><i></i>Ready</span></div>
-          <div class="fc-row" data-step="0"><span class="gl gl-blue"><svg><use href="#i-phone" /></svg></span><span><small>Device</small>iPhone 17 Pro</span><em class="st"><svg><use href="#i-check" /></svg>Set</em></div>
-          <div class="fc-row" data-step="1"><span class="gl gl-violet"><svg><use href="#i-image" /></svg></span><span><small>Screen</small>home.png</span><em class="st"><svg><use href="#i-check" /></svg>Added</em></div>
-          <div class="fc-row" data-step="2"><span class="gl gl-green"><svg><use href="#i-cube" /></svg></span><span><small>Angle</small>Overhead</span><em class="st"><svg><use href="#i-check" /></svg>Applied</em></div>
-          <div class="fc-foot">One editor, every device.</div>
-        </div>
-
-        <a class="play" href="/app">
-          <span class="play-ic"><svg><use href="#i-arrow" /></svg></span>
-          <span><strong>Try it live</strong><small>Opens in your browser</small></span>
-        </a>
-      </div>
-
-      <div class="brands reveal">
-        <p>Mock up the phones people actually own</p>
-        <ul>
-          <li><i style="--c:#1d1d1f"></i>Apple</li>
-          <li><i style="--c:#1428a0"></i>Samsung</li>
-          <li><i style="--c:#4285f4"></i>Google</li>
-          <li><i style="--c:#0a6cff"></i>Tecno</li>
-          <li><i style="--c:#3ec84f"></i>Infinix</li>
-          <li><i style="--c:#e60012"></i>itel</li>
-          <li><i style="--c:#ff6900"></i>Xiaomi</li>
-          <li class="more"><i style="--c:#9a9aa3"></i>16 more brands</li>
-        </ul>
-      </div>
-    </div>
-
-    <!-- EXPLAIN ONCE -->
-    <section class="wrap sec" id="how">
-      <hr class="rule" />
-      <h2 class="center reveal">Drop it in once.<br />Show it on anything.</h2>
-      <div class="bento-frame reveal">
-        <div class="bento-head"><span class="gl gl-blue sm"><svg><use href="#i-image" /></svg></span>Your launch screens<span class="mini-chips"><i><svg><use href="#i-phone" /></svg></i><i><svg><use href="#i-laptop" /></svg></i><i><svg><use href="#i-watch" /></svg></i></span></div>
-        <div class="bento">
-          <article class="bcard">
-            <div class="bstage">
-              <div class="row hl"><span class="gl gl-red xs"><svg><use href="#i-image" /></svg></span>home.png<em>Screenshot</em></div>
-              <div class="row"><span class="gl gl-blue xs"><svg><use href="#i-image" /></svg></span>pricing.png<em>Screenshot</em></div>
-              <div class="row"><span class="gl gl-violet xs"><svg><use href="#i-link" /></svg></span>yoursite.com<em>Live page</em></div>
-              <div class="row"><span class="gl gl-green xs"><svg><use href="#i-image" /></svg></span>dashboard.png<em>Screenshot</em></div>
+      <!-- HERO VISUAL -->
+      <div class="stage up d4">
+        <canvas class="dither" data-dither="hero"></canvas>
+        <div class="app">
+          <div class="app-bar">
+            <span class="tl"><i></i><i></i><i></i></span>
+            <span class="search"><svg><use href="#i-search" /></svg>Search 163 devices<kbd>⌘K</kbd></span>
+            <span class="app-acts"><span class="mini-btn"><svg><use href="#i-copy" /></svg>Copy</span><span class="mini-btn dk"><svg><use href="#i-download" /></svg>Download</span></span>
+          </div>
+          <div class="app-body">
+            <aside class="side">
+              <div class="side-brand"><span class="sq"></span>Mockaa</div>
+              <a class="on"><svg><use href="#i-phone" /></svg>Phone</a>
+              <a><svg><use href="#i-tablet" /></svg>Tablet</a>
+              <a><svg><use href="#i-laptop" /></svg>Laptop</a>
+              <a><svg><use href="#i-monitor" /></svg>Monitor</a>
+              <a><svg><use href="#i-watch" /></svg>Watch</a>
+              <a><svg><use href="#i-layers" /></svg>Styles</a>
+            </aside>
+            <div class="main">
+              <div class="main-head">
+                <div><h5>launch-hero.png</h5><p>Your screen is fitted to the display.</p></div>
+                <span class="chip-live"><svg><use href="#i-zap" /></svg>Live</span>
+              </div>
+              <div class="tiles3">
+                <div class="tile"><small>Device</small><b>iPhone 17 Pro</b><em>Deep Blue</em></div>
+                <div class="tile"><small>Angle</small><b data-cycle="Overhead|Hero right|Desk left|Float">Overhead</b><em>Preset</em></div>
+                <div class="tile"><small>Export</small><b>2x PNG</b><em>Transparent</em></div>
+              </div>
+              <div class="row2">
+                <div class="canvas-card">
+                  <div class="cc-head">Preview<span>1 device</span></div>
+                  <div class="checker"><img src="/landing/hero-phone.png" alt="An iPhone 17 Pro mockup made in Mockaa" /></div>
+                </div>
+                <div class="toggles">
+                  <div class="tg"><span class="tg-ic"><svg><use href="#i-image" /></svg></span><span>Fill screen<small>Edge to edge</small></span><i class="sw on"></i></div>
+                  <div class="tg"><span class="tg-ic"><svg><use href="#i-layers" /></svg></span><span>Transparent<small>No background</small></span><i class="sw on"></i></div>
+                  <div class="tg"><span class="tg-ic"><svg><use href="#i-phone" /></svg></span><span>Two devices<small>Side by side</small></span><i class="sw" data-flip></i></div>
+                </div>
+              </div>
+              <div class="hist">
+                <h6>History</h6>
+                <div class="hist-row">
+                  <span><i class="av">A</i>Angle set to Overhead<small>now</small></span>
+                  <span><i class="av">S</i>Screen added: home.png<small>1m ago</small></span>
+                  <span><i class="av">D</i>Device: iPhone 17 Pro<small>2m ago</small></span>
+                </div>
+              </div>
             </div>
-            <h3>Stop rebuilding mockups</h3>
-            <p>Add a screenshot once and reuse it on any device.</p>
+            <aside class="assist">
+              <div class="as-head"><span class="sq-ic"><svg><use href="#i-cube" /></svg></span>Angle</div>
+              <div class="presets">
+                <span>Front</span><span class="on">Overhead</span><span>Hero right</span><span>Desk left</span><span>Float</span><span>Axonometric</span>
+              </div>
+              <div class="sliders">
+                <label>Tilt<i><b style="--v: 62%"></b></i></label>
+                <label>Turn<i><b style="--v: 40%"></b></i></label>
+                <label>Rotate<i><b style="--v: 50%"></b></i></label>
+              </div>
+              <div class="as-chips"><span>Reset</span><span>Save style</span></div>
+              <div class="as-input">Export at 2x<span class="send"><svg><use href="#i-download" /></svg></span></div>
+            </aside>
+          </div>
+        </div>
+        <div class="tag t1"><span class="tag-ic"><svg><use href="#i-check-c" /></svg></span><span>Exported<small>launch-hero.png · 2x</small></span></div>
+        <div class="tag t2"><span class="tag-ic"><svg><use href="#i-cube" /></svg></span><span>Angle preset<small>Overhead</small></span></div>
+      </div>
+
+      <!-- MARQUEE -->
+      <div class="marquee">
+        <div class="mq-track">
+          <span><svg><use href="#i-phone" /></svg>Apple</span><span><svg><use href="#i-phone" /></svg>Samsung</span><span><svg><use href="#i-phone" /></svg>Google</span><span><svg><use href="#i-phone" /></svg>Tecno</span><span><svg><use href="#i-phone" /></svg>Infinix</span><span><svg><use href="#i-phone" /></svg>Xiaomi</span><span><svg><use href="#i-phone" /></svg>OnePlus</span><span><svg><use href="#i-phone" /></svg>Nothing</span><span><svg><use href="#i-laptop" /></svg>Microsoft</span><span><svg><use href="#i-laptop" /></svg>Dell</span><span><svg><use href="#i-watch" /></svg>Garmin</span>
+          <span aria-hidden="true"><svg><use href="#i-phone" /></svg>Apple</span><span aria-hidden="true"><svg><use href="#i-phone" /></svg>Samsung</span><span aria-hidden="true"><svg><use href="#i-phone" /></svg>Google</span><span aria-hidden="true"><svg><use href="#i-phone" /></svg>Tecno</span><span aria-hidden="true"><svg><use href="#i-phone" /></svg>Infinix</span><span aria-hidden="true"><svg><use href="#i-phone" /></svg>Xiaomi</span><span aria-hidden="true"><svg><use href="#i-phone" /></svg>OnePlus</span><span aria-hidden="true"><svg><use href="#i-phone" /></svg>Nothing</span><span aria-hidden="true"><svg><use href="#i-laptop" /></svg>Microsoft</span><span aria-hidden="true"><svg><use href="#i-laptop" /></svg>Dell</span><span aria-hidden="true"><svg><use href="#i-watch" /></svg>Garmin</span>
+        </div>
+      </div>
+
+      <!-- ONE EDITOR -->
+      <section class="sec" id="product">
+        <p class="eyebrow rv">One editor</p>
+        <h2 class="rv">Everything a mockup needs.<br /><span>Nothing it doesn't.</span></h2>
+        <div class="cards3">
+          <article class="card rv">
+            <div class="viz">
+              <div class="bubble">Drop home.png on the device</div>
+              <div class="bubble dk"><svg><use href="#i-spark" /></svg>Fitted to iPhone 17 Pro<i class="bar"><b></b></i></div>
+            </div>
+            <h4><svg><use href="#i-image" /></svg>Drop in a screenshot</h4>
+            <p>Upload an app or website screenshot, or paste one. Mockaa fits it to the display, corners and cutout included.</p>
           </article>
-          <article class="bcard" data-checks>
-            <div class="bstage">
-              <div class="ask">Show it on...</div>
-              <div class="row"><svg class="dev"><use href="#i-phone" /></svg>iPhone 17 Pro<em class="ok">Fits<svg><use href="#i-check" /></svg></em></div>
-              <div class="row"><svg class="dev"><use href="#i-phone" /></svg>Galaxy S25 Ultra<em class="ok">Fits<svg><use href="#i-check" /></svg></em></div>
-              <div class="row"><svg class="dev"><use href="#i-phone" /></svg>Tecno Camon 40 Pro<em class="ok">Fits<svg><use href="#i-check" /></svg></em></div>
+          <article class="card rv">
+            <div class="viz">
+              <div class="nodes">
+                <span class="node"><svg><use href="#i-phone" /></svg>Phone</span><i class="ln"></i>
+                <span class="node dk"><svg><use href="#i-spark" /></svg>iPhone 17 Pro</span><i class="ln"></i>
+                <span class="node"><svg><use href="#i-palette" /></svg>Deep Blue</span>
+              </div>
             </div>
-            <h3>Switch devices freely</h3>
-            <p>Your screen re-fits every model, cutouts and corners included.</p>
+            <h4><svg><use href="#i-zap" /></svg>Pick any device</h4>
+            <p>Switch between phones, tablets, laptops, monitors and watches. Your screen re-fits every time.</p>
           </article>
-          <article class="bcard">
-            <div class="bstage">
-              <div class="spec"><strong>iPhone 17 Pro</strong><span>71.9 × 150 mm body</span><span>Dynamic Island</span></div>
-              <div class="row"><svg class="dev accent"><use href="#i-download" /></svg>Exported at 2x</div>
+          <article class="card rv">
+            <div class="viz">
+              <div class="kpi"><small>Export scale</small><span class="up-tag"><svg><use href="#i-arrow-ur" /></svg>PNG</span></div>
+              <b class="kpi-n">3x</b>
+              <div class="bars"><i style="--h: 30%"></i><i style="--h: 42%"></i><i style="--h: 38%"></i><i style="--h: 55%"></i><i style="--h: 50%"></i><i style="--h: 68%"></i><i style="--h: 62%"></i><i style="--h: 80%"></i><i class="hi" style="--h: 100%"></i></div>
             </div>
-            <h3>True to size</h3>
-            <p>Every model uses its published body size and bezels.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ONE LOOK PER PROJECT -->
-    <section class="wrap sec">
-      <h2 class="center reveal">One look<br />for each project.</h2>
-      <p class="lead center reveal">Your app, a client's site, a side project.<br />Save a style for each and reuse it in a click.</p>
-      <div class="toggle reveal" role="tablist">
-        <button class="on" data-mode="styles" role="tab">Styles</button>
-        <button data-mode="exports" role="tab">Exports</button>
-      </div>
-      <div class="ws-frame reveal" data-mode="styles">
-        <div class="ws-grid">
-          <div class="ws on">
-            <div class="ws-head"><span class="gl gl-blue sm"><svg><use href="#i-phone" /></svg></span><span><strong>App launch</strong><small>3 devices · Overhead</small></span><svg class="tick"><use href="#i-check" /></svg></div>
-            <ul class="ws-list" data-styles><li><svg><use href="#i-phone" /></svg>iPhone 17 Pro</li><li><svg><use href="#i-tablet" /></svg>iPad Pro 13"</li><li><svg><use href="#i-watch" /></svg>Apple Watch Ultra 2</li></ul>
-            <ul class="ws-list" data-exports><li><svg><use href="#i-file" /></svg>launch-hero@2x.png</li><li><svg><use href="#i-file" /></svg>store-shot-1.png</li><li><svg><use href="#i-file" /></svg>watch-face.png</li></ul>
-            <div class="ws-foot">Saved style<span class="mini-chips"><i><svg><use href="#i-phone" /></svg></i><i><svg><use href="#i-tablet" /></svg></i></span></div>
-          </div>
-          <div class="ws">
-            <div class="ws-head"><span class="gl gl-red sm"><svg><use href="#i-laptop" /></svg></span><span><strong>Client site</strong><small>2 devices · Desk</small></span></div>
-            <ul class="ws-list" data-styles><li><svg><use href="#i-laptop" /></svg>MacBook Air 15"</li><li><svg><use href="#i-laptop" /></svg>Dell XPS 13</li><li><svg><use href="#i-tablet" /></svg>Galaxy Tab S10+</li></ul>
-            <ul class="ws-list" data-exports><li><svg><use href="#i-file" /></svg>homepage-desk.png</li><li><svg><use href="#i-file" /></svg>case-study.jpg</li><li><svg><use href="#i-file" /></svg>pitch-slide.png</li></ul>
-            <div class="ws-foot">Saved style<span class="mini-chips"><i><svg><use href="#i-laptop" /></svg></i></span></div>
-          </div>
-          <div class="ws">
-            <div class="ws-head"><span class="gl gl-violet sm"><svg><use href="#i-phone" /></svg></span><span><strong>Android app</strong><small>3 devices · Float</small></span></div>
-            <ul class="ws-list" data-styles><li><svg><use href="#i-phone" /></svg>Tecno Camon 40 Pro</li><li><svg><use href="#i-phone" /></svg>Infinix Note 50 Pro</li><li><svg><use href="#i-phone" /></svg>Galaxy A56</li></ul>
-            <ul class="ws-list" data-exports><li><svg><use href="#i-file" /></svg>play-store-1.png</li><li><svg><use href="#i-file" /></svg>play-store-2.png</li><li><svg><use href="#i-file" /></svg>ad-square.jpg</li></ul>
-            <div class="ws-foot">Saved style<span class="mini-chips"><i><svg><use href="#i-phone" /></svg></i></span></div>
-          </div>
-        </div>
-        <a class="ws-new" href="/app"><svg><use href="#i-plus" /></svg>New style</a>
-      </div>
-    </section>
-
-    <!-- THREE THINGS -->
-    <section class="wrap sec">
-      <h2 class="reveal">Three things every<br />mockup gets right.</h2>
-      <div class="three">
-        <article class="big tint-blue reveal">
-          <span class="gl gl-blue lg"><svg><use href="#i-phone" /></svg></span>
-          <h3>Real hardware</h3>
-          <p>163 models with their true shape, cutout, buttons and factory colours. No logos, just the device.</p>
-          <div class="lib">
-            <div class="lib-head"><strong>Devices</strong><span class="tag blue">163 models</span></div>
-            <div class="lib-row hl"><svg><use href="#i-phone" /></svg>Phones<em>105</em></div>
-            <div class="lib-row"><svg><use href="#i-tablet" /></svg>Tablets<em>17</em></div>
-            <div class="lib-row"><svg><use href="#i-laptop" /></svg>Laptops<em>17</em></div>
-            <div class="lib-row"><svg><use href="#i-monitor" /></svg>Monitors<em>9</em></div>
-            <div class="lib-row"><svg><use href="#i-watch" /></svg>Watches<em>15</em></div>
-          </div>
-          <div class="doc">
-            <h4>iPhone 17 Pro</h4>
-            <p>71.9 × 150 mm body, Dynamic Island and the Camera Control button.</p>
-            <div class="note blue"><svg><use href="#i-check" /></svg>Picked from 105 phones</div>
-            <p>Cosmic Orange, Deep Blue and Silver, with a metal or matte finish.</p>
-          </div>
-        </article>
-        <div class="stack">
-          <article class="mid tint-violet reveal">
-            <div>
-              <span class="gl gl-violet lg"><svg><use href="#i-cube" /></svg></span>
-              <h3>Any angle</h3>
-              <p>Presets for every look, or drag the device in 3D.</p>
-            </div>
-            <div class="side-card">
-              <div class="sc-head"><strong>Overhead</strong><span class="tag green">Preset</span></div>
-              <ol><li><b>1</b>Pick a perspective or isometric preset</li><li><b>2</b>Drag to turn it in 3D</li><li><b>3</b>Double-click to face front</li></ol>
-              <div class="note violet"><svg><use href="#i-cube" /></svg>12 perspective and isometric presets</div>
-            </div>
-          </article>
-          <article class="mid tint-green reveal">
-            <div>
-              <span class="gl gl-green lg"><svg><use href="#i-download" /></svg></span>
-              <h3>Clean export</h3>
-              <p>Transparent PNG or JPG, cropped to the device.</p>
-            </div>
-            <div class="mem">
-              <div class="mem-row"><span class="gl gl-blue xs"><svg><use href="#i-image" /></svg></span><span><strong>launch-hero.png</strong><small>2x · transparent PNG</small></span></div>
-              <div class="mem-row"><span class="gl gl-red xs"><svg><use href="#i-image" /></svg></span><span><strong>store-shot.jpg</strong><small>3x · JPG</small></span></div>
-              <div class="mem-row"><span class="gl gl-violet xs"><svg><use href="#i-image" /></svg></span><span><strong>deck-slide.png</strong><small>Copied to clipboard</small></span></div>
-            </div>
+            <h4><svg><use href="#i-download" /></svg>Clean export</h4>
+            <p>Transparent PNG or JPG at 1x, 2x or 3x, cropped to the device. Or copy it straight to your clipboard.</p>
           </article>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- PROPOSES / PUBLISH -->
-    <section class="wrap sec">
-      <div class="split-head">
-        <h2 class="reveal">You pick the angle.<br />Mockaa does the rest.</h2>
-        <p class="lead reveal">Choose a device and drop in your screen. Mockaa fits it, lights it and keeps every change, so you can always step back.</p>
-      </div>
-      <ol class="four">
-        <li class="reveal">
-          <div class="fstage"><div class="fc"><div class="fc-t"><svg><use href="#i-phone" /></svg>iPhone 17 Pro</div><p>Your screenshot was fitted to the display.</p><span class="tag amber">Screen fitted</span></div></div>
-          <h3>It fits</h3><p>Corners, cutout and bezels are handled for you.</p>
-        </li>
-        <li class="reveal">
-          <div class="fstage"><div class="cmp red">Fit inside: bars at the edges.</div><div class="cmp green">Fill screen: edge to edge.</div><small>Zoom and position: adjustable</small></div>
-          <h3>You compare</h3><p>Fill or fit, then fine-tune the crop.</p>
-        </li>
-        <li class="reveal">
-          <div class="fstage glow-stage"><span class="btn dark pub"><svg><use href="#i-check" /></svg>Overhead</span></div>
-          <h3>You choose</h3><p>Pick the angle that suits the shot.</p>
-        </li>
-        <li class="reveal">
-          <div class="fstage"><div class="hist"><div><strong>Overhead · now</strong><em class="g">Current</em></div><div>Desk left<em>Undo</em></div><div>Front<em>Undo</em></div></div></div>
-          <h3>You can go back</h3><p>Undo and redo every change as you go.</p>
-        </li>
-      </ol>
-    </section>
-
-    <!-- THREE STEPS -->
-    <section class="wrap sec steps" id="download">
-      <div class="steps-left">
-        <h2 class="reveal">Ready in<br />three steps.</h2>
-        <ol class="step-list">
-          <li class="reveal"><span>01</span><div><h3>Pick a device.</h3><p>Choose from 163 real phones, tablets, laptops and watches.</p></div></li>
-          <li class="reveal"><span>02</span><div><h3>Add your screen.</h3><p>Upload a screenshot, or load a live site in the Mac app.</p></div></li>
-          <li class="reveal"><span>03</span><div><h3>Download it.</h3><p>Set the angle, then export a clean PNG.</p></div></li>
-        </ol>
-      </div>
-      <div class="steps-right reveal">
-        <div class="term">
-          <div class="term-tabs" role="tablist">
-            <button class="on" data-tab="0">Browser</button>
-            <button data-tab="1">Mac, Apple Silicon</button>
-            <button data-tab="2">Mac, Intel</button>
-            <button data-tab="3">iPhone</button>
-          </div>
-          <div class="term-body">
-            <code data-pane="0">mockaa.vercel.app/app</code>
-            <code data-pane="1" hidden>Mockaa-0.1.0-arm64.dmg · 124 MB</code>
-            <code data-pane="2" hidden>Mockaa-0.1.0-x64.dmg · 128 MB</code>
-            <code data-pane="3" hidden>Safari › Share › Add to Home Screen</code>
-            <a class="copy" data-action href="/app">Open</a>
-          </div>
-        </div>
-        <div class="sky steps-sky">
-          <div class="clouds"><i></i><i></i><i></i><i></i></div>
-          <div class="qa qa1">
-            <div class="qa-h"><span class="mark"></span>Browser</div>
-            <p class="q">Phone mockup for the launch page</p>
-            <p class="a"><img src="/landing/hero-phone.png" alt="" width="34" height="72" />iPhone 17 Pro, overhead, exported at 2x.</p>
-            <span class="tag blue"><svg><use href="#i-file" /></svg>launch-hero.png</span>
-          </div>
-          <div class="qa qa2">
-            <div class="qa-h"><span class="mark"></span>Mac app</div>
-            <p class="q">Capture yoursite.com on a phone</p>
-            <p class="a">Loaded at 393 × 852, full page captured.</p>
-            <span class="tag blue"><svg><use href="#i-link" /></svg>yoursite.com</span>
+      <!-- DARK PRODUCT -->
+      <section class="dark-sec bleed">
+        <div class="wrap rails dk-rails">
+          <h2 class="center rv light">Your screenshots,<br /><span>now on every device.</span></h2>
+          <div class="dk-board rv">
+            <div class="dk-card c-copilot">
+              <div class="dk-h"><svg><use href="#i-search" /></svg>Devices<i>···</i></div>
+              <p class="q">Galaxy</p>
+              <div class="ans">Galaxy S25 Ultra, Galaxy Z Fold7, Galaxy Tab S10+ and 26 more.</div>
+              <div class="dk-in">Search a model<svg><use href="#i-arrow" /></svg></div>
+            </div>
+            <div class="dk-card c-analytics">
+              <div class="dk-h"><svg><use href="#i-chart" /></svg>Library<i>···</i></div>
+              <div class="nums"><span><small>Devices</small><b>163</b></span><span><small>Brands</small><b>24</b></span></div>
+              <div class="dk-bars"><i style="--h: 100%"><em>Phones</em></i><i style="--h: 22%"><em>Tablets</em></i><i style="--h: 22%"><em>Laptops</em></i><i style="--h: 14%"><em>Monitors</em></i><i style="--h: 20%"><em>Watches</em></i></div>
+            </div>
+            <div class="dk-card c-activity">
+              <div class="dk-h"><svg><use href="#i-history" /></svg>History<i>···</i></div>
+              <ul class="feed">
+                <li><b>Angle: Overhead</b><small>now</small></li>
+                <li><b>Fill screen on</b><small>30s ago</small></li>
+                <li><b>Screen: home.png</b><small>1m ago</small></li>
+                <li><b>Device: iPhone 17 Pro</b><small>2m ago</small></li>
+              </ul>
+            </div>
+            <div class="dk-card c-flow">
+              <div class="dk-h"><svg><use href="#i-download" /></svg>Export<i>···</i></div>
+              <div class="seg"><span><svg><use href="#i-image" /></svg>PNG</span><span class="on"><svg><use href="#i-spark" /></svg>2x</span><span><svg><use href="#i-copy" /></svg>Copy</span></div>
+              <div class="runs"><p>launch-hero.png<small>2x</small></p><i><b style="--w: 92%"></b></i><p>store-shot.jpg<small>3x</small></p><i><b style="--w: 58%"></b></i></div>
+            </div>
+            <div class="dk-card c-team">
+              <div class="dk-h"><svg><use href="#i-person" /></svg>Top brands<i>···</i></div>
+              <ul class="perf">
+                <li><i class="av">Ap</i>Apple<span><b style="--w: 100%"></b></span><em>51</em></li>
+                <li><i class="av">Sa</i>Samsung<span><b style="--w: 59%"></b></span><em>30</em></li>
+                <li><i class="av">Go</i>Google<span><b style="--w: 33%"></b></span><em>17</em></li>
+                <li><i class="av">Te</i>Tecno<span><b style="--w: 16%"></b></span><em>8</em></li>
+              </ul>
+            </div>
+            <div class="dk-card c-sugg">
+              <div class="dk-h"><svg><use href="#i-layers" /></svg>Saved styles<i>···</i></div>
+              <div class="sugg">
+                <span><svg><use href="#i-spark" /></svg>App launch<small>3 devices · Overhead</small></span>
+                <span><svg><use href="#i-spark" /></svg>Client site<small>2 devices · Desk</small></span>
+                <span><svg><use href="#i-spark" /></svg>Android app<small>3 devices · Float</small></span>
+              </div>
+            </div>
+            <div class="tag dk-t1"><span class="tag-ic"><svg><use href="#i-check-c" /></svg></span><span>Screen fitted<small>Corners and cutout handled</small></span></div>
+            <div class="tag dk-t2"><span class="tag-ic"><svg><use href="#i-download" /></svg></span><span>Exported<small>store-shot.jpg · 3x</small></span></div>
+            <div class="tag dk-t3"><span class="tag-ic"><svg><use href="#i-layers" /></svg></span><span>Style saved<small>App launch</small></span></div>
           </div>
         </div>
-        <div class="steps-foot"><span>No account. Your screenshots stay on your device.</span><a href="/app">Open Mockaa <svg><use href="#i-arrow" /></svg></a></div>
-      </div>
-    </section>
+      </section>
 
-    <!-- CAPTURE DIAGRAM -->
-    <section class="wrap sec">
-      <div class="split-head">
-        <h2 class="reveal">Live websites,<br />right in the Mac app.</h2>
-        <p class="lead reveal">Paste a link and Mockaa loads the page at the device's real size, then drops it on the screen. In the browser, upload a screenshot instead.</p>
-      </div>
-      <div class="flow reveal">
-        <div class="flow-left">
-          <div class="src"><div class="src-h"><span class="gl gl-amber sm"><svg><use href="#i-link" /></svg></span><span><strong>Paste a link</strong><small>Mac app</small></span></div><div class="src-b"><svg><use href="#i-link" /></svg>yoursite.com</div></div>
-          <div class="src"><div class="src-h"><span class="gl gl-red sm"><svg><use href="#i-image" /></svg></span><span><strong>Or drop a file</strong><small>Browser and Mac</small></span></div><div class="src-b"><svg><use href="#i-image" /></svg>home.png</div></div>
-        </div>
-        <svg class="wires" viewBox="0 0 200 300" preserveAspectRatio="none" aria-hidden="true">
-          <path d="M0 90 C 90 90, 90 150, 200 150" />
-          <path d="M0 210 C 90 210, 90 150, 200 150" />
-        </svg>
-        <div class="hub"><span class="hub-ic"><span class="mark xl"></span></span><small>Mockaa</small></div>
-        <svg class="wires short" viewBox="0 0 100 300" preserveAspectRatio="none" aria-hidden="true"><path d="M0 150 L 100 150" /></svg>
-        <div class="app-mock">
-          <aside><div class="am-brand"><span class="mark"></span>Mockaa</div><small>Device</small><div class="am-item on"><svg><use href="#i-phone" /></svg>Phone</div><div class="am-item"><svg><use href="#i-tablet" /></svg>Tablet</div><div class="am-item"><svg><use href="#i-laptop" /></svg>Laptop</div><small>Angle</small><div class="am-item">Overhead</div></aside>
-          <div class="am-main"><img src="/landing/hero-phone.png" alt="The captured page on an iPhone 17 Pro" width="331" height="700" loading="lazy" /></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- CONTROL -->
-    <section class="wrap">
-      <div class="control reveal">
-        <div class="ctl-h"><span class="gl gl-slate lg"><svg><use href="#i-lock" /></svg></span><h3>Private<br />by design.</h3></div>
-        <div><h4>Stays on your device</h4><p>Screenshots are processed in your browser or the app, never uploaded.</p></div>
-        <div><h4>No account</h4><p>Open it and start. There is nothing to sign up for.</p></div>
-        <div><h4>No watermark</h4><p>Exports are clean, ready for your site or store listing.</p></div>
-      </div>
-    </section>
-
-    <!-- PRICING -->
-    <section class="wrap sec" id="pricing">
-      <h2 class="center reveal">Free in your browser.<br />Free on your Mac.</h2>
-      <p class="lead center reveal">No plans, no credits, no watermark.</p>
-      <div class="plans reveal">
-        <div class="plan">
-          <div class="plan-h"><span class="gl gl-slate md"><svg><use href="#i-monitor" /></svg></span><span><strong>Web</strong><small>In any browser</small></span></div>
-          <div class="price"><b>$0</b><span>No sign-up, no time limit</span></div>
-          <ul class="feat">
-            <li><span class="gl gl-blue xs"><svg><use href="#i-phone" /></svg></span>All 163 devices</li>
-            <li><span class="gl gl-violet xs"><svg><use href="#i-cube" /></svg></span>3D angles and presets</li>
-            <li><span class="gl gl-green xs"><svg><use href="#i-download" /></svg></span>PNG and JPG up to 3x</li>
-            <li><span class="gl gl-red xs"><svg><use href="#i-image" /></svg></span>Up to 3 devices per shot</li>
-            <li><span class="gl gl-amber xs"><svg><use href="#i-phone" /></svg></span>Add to your iPhone home screen</li>
+      <!-- CAPTURE (ASK AI) -->
+      <section class="split sec">
+        <div class="split-l">
+          <p class="eyebrow rv">Mac app</p>
+          <h2 class="rv">Paste a link.<br /><span>Get the page.</span></h2>
+          <p class="lead rv">The Mac app has a browser built in. It loads any page at the device's real size, captures it and drops it on the screen.</p>
+          <ul class="checks rv">
+            <li><svg><use href="#i-check-c" /></svg>Loads at each device's real width</li>
+            <li><svg><use href="#i-check-c" /></svg>Captures the full page or just the screen</li>
+            <li><svg><use href="#i-check-c" /></svg>Logins stay signed in for the next capture</li>
           </ul>
-          <div class="works"><span class="mini-chips"><i><svg><use href="#i-phone" /></svg></i><i><svg><use href="#i-tablet" /></svg></i><i><svg><use href="#i-laptop" /></svg></i><i><svg><use href="#i-watch" /></svg></i></span>Works on phones, tablets and computers</div>
-          <a class="btn light block" href="/app">Open in browser</a>
+          <a class="btn dark rv" href="#pricing">Get the Mac app<svg><use href="#i-arrow" /></svg></a>
         </div>
-        <div class="plan pro">
-          <div class="plan-h"><span class="gl gl-blue md"><svg><use href="#i-laptop" /></svg></span><span><strong>Mac app</strong><small>Apple Silicon and Intel</small></span></div>
-          <div class="price"><b>$0</b><span>Free download</span></div>
-          <ul class="feat">
-            <li><span class="gl gl-red xs"><svg><use href="#i-check" /></svg></span>Everything in Web</li>
-            <li><span class="gl gl-blue xs"><svg><use href="#i-link" /></svg></span>Live website capture</li>
-            <li><span class="gl gl-green xs"><svg><use href="#i-file" /></svg></span>Full-page captures</li>
-            <li><span class="gl gl-slate xs"><svg><use href="#i-lock" /></svg></span>Logins stay signed in for capture</li>
-            <li><span class="gl gl-amber xs"><svg><use href="#i-laptop" /></svg></span>Native window<small>Runs on macOS</small></li>
-          </ul>
-          <div class="works"><span class="mini-chips"><i><svg><use href="#i-laptop" /></svg></i><i><svg><use href="#i-monitor" /></svg></i></span>Not sure which chip? Apple menu › About This Mac</div>
-          <a class="btn dark block" href="https://github.com/zaane-co/mockaa-releases/releases/latest/download/Mockaa-0.1.0-arm64.dmg">Download for Apple Silicon</a>
-          <a class="plan-alt" href="https://github.com/zaane-co/mockaa-releases/releases/latest/download/Mockaa-0.1.0-x64.dmg">Intel Mac? Download here</a>
+        <div class="split-r rv">
+          <canvas class="dither" data-dither="dots"></canvas>
+          <div class="cop">
+            <div class="cop-h"><span class="sq-ic dk"><svg><use href="#i-link" /></svg></span>Capture<span class="ws-chip">Mac app</span></div>
+            <div class="cop-q">“https://yoursite.com”</div>
+            <div class="cop-box" data-capture>
+              <h5><svg><use href="#i-spark" /></svg>Loading on 3 devices</h5>
+              <div class="prj"><p>iPhone 17 Pro<small data-pct>393 × 852</small></p><i><b data-w="100"></b></i></div>
+              <div class="prj"><p>iPad Pro 13"<small>1032 × 1376</small></p><i><b data-w="74"></b></i></div>
+              <div class="prj"><p>MacBook Air 15"<small>1440 × 932</small></p><i><b data-w="46"></b></i></div>
+            </div>
+            <div class="cop-chips"><span>Full page</span><span>Screen only</span><span>Reload</span></div>
+            <div class="cop-in">Paste a link to capture<span class="send"><svg><use href="#i-arrow" /></svg></span></div>
+          </div>
         </div>
-      </div>
-      <a class="compare reveal" href="#faq">Questions? Read the FAQ <svg><use href="#i-arrow" /></svg></a>
-    </section>
+      </section>
 
-    <!-- FAQ -->
-    <section class="wrap sec faq" id="faq">
-      <h2 class="reveal">Questions before<br />you start.</h2>
-      <div class="faq-groups">
-        <div class="fg">
-          <h4>The basics</h4>
-          <div>
-            <details open><summary>What is Mockaa for?</summary><p>Putting your screenshots on real devices. Drop in an app or website screenshot, pick a phone, tablet, laptop, monitor or watch, set the angle and download a clean image for your site, store listing, pitch deck or social posts.</p></details>
-            <details><summary>Is it really free?</summary><p>Yes. The web version and the Mac app are both free, with no plans, credits or watermark.</p></details>
-            <details><summary>Do I need an account?</summary><p>No. Open the editor and start. There is nothing to sign up for.</p></details>
-            <details><summary>What can I export?</summary><p>A transparent PNG cropped to the device, or a JPG, at 1x, 2x or 3x. You can also copy the image straight to your clipboard.</p></details>
-          </div>
+      <!-- FEATURES -->
+      <section class="sec boxed flush">
+        <div class="box-head">
+          <p class="eyebrow rv">Features</p>
+          <h2 class="rv">Built for people<br /><span>who ship fast.</span></h2>
         </div>
-        <div class="fg">
-          <h4>Devices</h4>
-          <div>
-            <details><summary>Which devices are included?</summary><p>163 models: 105 phones, 17 tablets, 17 laptops, 9 monitors and 15 watches. That covers Apple, Samsung, Google, Tecno, Infinix, itel, Xiaomi, OnePlus, Nothing, Oppo, vivo, realme, Huawei and Motorola phones, plus laptops and watches from Microsoft, Dell, HP, Lenovo, ASUS, Razer, Garmin and more.</p></details>
-            <details><summary>How accurate are the shapes?</summary><p>Each model is drawn from its published body size, corner radius, bezels, cutout and button layout, with its factory colours. They are close matches for mockups, not engineering drawings.</p></details>
-            <details><summary>Can I show more than one device?</summary><p>Yes. Show up to three devices side by side, each with its own screen, and turn them together.</p></details>
-            <details><summary>Why are there no logos?</summary><p>Mockaa draws the hardware's shape and finish only, so your product stays the focus and no brand marks appear in your images.</p></details>
-          </div>
+        <div class="grid6">
+          <div class="f rv"><span class="f-ic"><svg><use href="#i-phone" /></svg></span><i class="f-n">01</i><h4>Real hardware</h4><p>163 models with their true shape, cutout, buttons and factory colours.</p></div>
+          <div class="f rv"><span class="f-ic"><svg><use href="#i-cube" /></svg></span><i class="f-n">02</i><h4>Any angle</h4><p>Presets like Hero, Desk and Float, or drag to turn the device in 3D.</p></div>
+          <div class="f rv"><span class="f-ic"><svg><use href="#i-layers" /></svg></span><i class="f-n">03</i><h4>Up to three devices</h4><p>Show a phone, tablet and laptop side by side, each with its own screen.</p></div>
+          <div class="f rv"><span class="f-ic"><svg><use href="#i-download" /></svg></span><i class="f-n">04</i><h4>Clean export</h4><p>Transparent PNG or JPG up to 3x, cropped to the device.</p></div>
+          <div class="f rv"><span class="f-ic"><svg><use href="#i-palette" /></svg></span><i class="f-n">05</i><h4>Saved styles</h4><p>Keep one look per project and reuse it in a click.</p></div>
+          <div class="f rv"><span class="f-ic"><svg><use href="#i-undo" /></svg></span><i class="f-n">06</i><h4>Undo everything</h4><p>Step back and forward through every change you make.</p></div>
         </div>
-        <div class="fg">
-          <h4>Mac app and iPhone</h4>
-          <div>
-            <details><summary>Why is website capture only in the Mac app?</summary><p>Browsers do not let one website take screenshots of another, to protect people's data. The Mac app has its own browser built in, so it can load a page at the device's size and capture it. In the browser, take a screenshot and upload it instead.</p></details>
-            <details><summary>Which Mac download do I need?</summary><p>Open the Apple menu and choose About This Mac. If it says Chip: Apple M, download the Apple Silicon version. If it says Processor: Intel, download the Intel version.</p></details>
-            <details><summary>My Mac says it can't check the app. What do I do?</summary><p>Mockaa is not yet signed with an Apple developer certificate. Open System Settings, then Privacy and Security, and choose Open Anyway next to Mockaa. You only need to do this once.</p></details>
-            <details><summary>Can I use it on iPhone or iPad?</summary><p>Yes, in Safari. Open Mockaa, tap Share, then Add to Home Screen. It opens full screen like an app and works with screenshots you upload.</p></details>
-          </div>
-        </div>
-        <div class="fg">
-          <h4>Privacy</h4>
-          <div>
-            <details><summary>Are my screenshots uploaded?</summary><p>No. Mockaa builds your mockup in your browser or in the Mac app. Your images are not sent to a server.</p></details>
-            <details><summary>Where are my saved styles kept?</summary><p>On your device, in your browser's storage or the Mac app. Clearing your browser data removes them.</p></details>
-          </div>
-        </div>
-      </div>
-    </section>
+      </section>
 
-    <footer class="wrap foot">
-      <div class="foot-top">
-        <div class="foot-brand"><a class="brand" href="/"><span class="mark"></span>Mockaa</a><p>Device mockups for the<br />screens you already have.</p></div>
-        <div class="foot-cols">
-          <div><h5>Product</h5><a href="#how">How it works</a><a href="#pricing">Free plans</a><a href="#faq">FAQ</a><a href="/app">Open editor</a></div>
-          <div><h5>Get Mockaa</h5><a href="/app">In your browser</a><a href="https://github.com/zaane-co/mockaa-releases/releases/latest/download/Mockaa-0.1.0-arm64.dmg">Mac, Apple Silicon</a><a href="https://github.com/zaane-co/mockaa-releases/releases/latest/download/Mockaa-0.1.0-x64.dmg">Mac, Intel</a><a href="#faq">iPhone and iPad</a></div>
-          <div><h5>Company</h5><a href="https://zaane.co">Zaane</a><a href="https://github.com/zaane-co/mockaa-releases/releases">Releases</a></div>
+      <!-- USE CASES (SOLUTIONS) -->
+      <section class="sec boxed" id="uses">
+        <p class="eyebrow rv">Use cases</p>
+        <h2 class="rv">One editor.<br /><span>Every kind of launch.</span></h2>
+        <div class="tabs rv" role="tablist">
+          <button class="on" data-uc="0">App launch</button><button data-uc="1">Client work</button><button data-uc="2">Store listings</button><button data-uc="3">Social posts</button>
         </div>
-      </div>
-      <div class="foot-bot">
-        <span>© 2026 Zaane</span>
-        <div class="theme" role="radiogroup" aria-label="Theme">
-          <button data-theme-set="light" aria-label="Light"><svg><use href="#i-sun" /></svg></button>
-          <button data-theme-set="dark" aria-label="Dark"><svg><use href="#i-moon" /></svg></button>
-          <button data-theme-set="system" aria-label="System"><svg><use href="#i-system" /></svg></button>
+        <div class="uc">
+          <div class="uc-l">
+            <p class="eyebrow sm" data-uc-k>App launch</p>
+            <h3 data-uc-t>Show your app on the phones people own.</h3>
+            <p class="lead" data-uc-p>Put the same screen on an iPhone, a Galaxy and a Pixel, at one angle, and export them together for your launch page.</p>
+            <ul class="checks" data-uc-l>
+              <li><svg><use href="#i-check-c" /></svg><span>Three devices in one shot</span></li>
+              <li><svg><use href="#i-check-c" /></svg><span>One angle for all of them</span></li>
+              <li><svg><use href="#i-check-c" /></svg><span>Transparent PNG for your site</span></li>
+            </ul>
+          </div>
+          <div class="uc-r">
+            <div class="perf-card">
+              <div class="pc-h"><h5 data-uc-h>Launch set</h5><span class="ws-chip" data-uc-c>3 devices</span></div>
+              <div class="pc-tiles" data-uc-tiles>
+                <div><small>Device 1</small><b>iPhone 17 Pro</b></div><div><small>Device 2</small><b>Galaxy S25</b></div><div><small>Device 3</small><b>Pixel 10 Pro</b></div>
+              </div>
+              <div class="pc-bars"><i style="--h: 40%"></i><i style="--h: 52%"></i><i style="--h: 46%"></i><i style="--h: 64%"></i><i style="--h: 58%"></i><i style="--h: 72%"></i><i style="--h: 66%"></i><i class="hi" style="--h: 92%"></i></div>
+              <div class="pc-rows" data-uc-rows>
+                <p>launch-hero.png<span>Ready</span></p><p>launch-hero@3x.png<span>Exporting</span></p><p>press-kit.jpg<span>Queued</span></p>
+              </div>
+            </div>
+          </div>
         </div>
+      </section>
+
+      <!-- STEPS -->
+      <section class="sec boxed flush">
+        <p class="eyebrow rv">How it works</p>
+        <h2 class="rv">From screenshot to mockup<br /><span>in three steps.</span></h2>
+        <div class="steps3">
+          <div class="st rv"><b class="st-n">01</b><span class="st-ic"><svg><use href="#i-image" /></svg></span><h3>Drop</h3><p>Add a screenshot, or paste a link in the Mac app.</p></div>
+          <div class="st rv"><b class="st-n">02</b><span class="st-ic"><svg><use href="#i-cube" /></svg></span><h3>Pick</h3><p>Choose a device, a colour and an angle.</p></div>
+          <div class="st rv"><b class="st-n">03</b><span class="st-ic dk"><svg><use href="#i-download" /></svg></span><h3>Export</h3><p>Download a clean PNG or JPG, ready to use.</p></div>
+        </div>
+      </section>
+
+      <!-- DEVICES (INTEGRATIONS) -->
+      <section class="sec boxed" id="devices">
+        <p class="eyebrow rv">Devices</p>
+        <h2 class="rv">Works with your<br /><span>entire lineup.</span></h2>
+        <div class="grid10">
+          <a class="int rv" href="/app"><svg class="ic"><use href="#i-phone" /></svg><svg class="ar"><use href="#i-arrow-ur" /></svg><b>iPhone</b><small>Phone</small></a>
+          <a class="int rv" href="/app"><svg class="ic"><use href="#i-phone" /></svg><svg class="ar"><use href="#i-arrow-ur" /></svg><b>Galaxy</b><small>Phone</small></a>
+          <a class="int rv" href="/app"><svg class="ic"><use href="#i-phone" /></svg><svg class="ar"><use href="#i-arrow-ur" /></svg><b>Pixel</b><small>Phone</small></a>
+          <a class="int rv" href="/app"><svg class="ic"><use href="#i-phone" /></svg><svg class="ar"><use href="#i-arrow-ur" /></svg><b>Tecno</b><small>Phone</small></a>
+          <a class="int rv" href="/app"><svg class="ic"><use href="#i-tablet" /></svg><svg class="ar"><use href="#i-arrow-ur" /></svg><b>iPad</b><small>Tablet</small></a>
+          <a class="int rv" href="/app"><svg class="ic"><use href="#i-laptop" /></svg><svg class="ar"><use href="#i-arrow-ur" /></svg><b>MacBook</b><small>Laptop</small></a>
+          <a class="int rv" href="/app"><svg class="ic"><use href="#i-laptop" /></svg><svg class="ar"><use href="#i-arrow-ur" /></svg><b>Surface</b><small>Laptop</small></a>
+          <a class="int rv" href="/app"><svg class="ic"><use href="#i-monitor" /></svg><svg class="ar"><use href="#i-arrow-ur" /></svg><b>Studio Display</b><small>Monitor</small></a>
+          <a class="int rv" href="/app"><svg class="ic"><use href="#i-watch" /></svg><svg class="ar"><use href="#i-arrow-ur" /></svg><b>Apple Watch</b><small>Watch</small></a>
+          <a class="int rv" href="/app"><svg class="ic"><use href="#i-watch" /></svg><svg class="ar"><use href="#i-arrow-ur" /></svg><b>Garmin</b><small>Watch</small></a>
+        </div>
+      </section>
+
+      <!-- RESULTS -->
+      <section class="dark-sec bleed stats-sec">
+        <div class="wrap rails dk-rails">
+          <p class="eyebrow light rv">By the numbers</p>
+          <h2 class="light rv">Less busywork.<br /><span>More shipping.</span></h2>
+          <div class="stats">
+            <div><b data-count="163">0</b><small>real devices</small></div>
+            <div><b data-count="24">0</b><small>brands</small></div>
+            <div><b data-count="12">0</b><small>angle presets</small></div>
+            <div><b data-count="0" data-prefix="$">$0</b><small>to use, on web and Mac</small></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- STORIES -> USE CASES -->
+      <section class="sec boxed">
+        <h2 class="rv">Real devices.<br /><span>Real screenshots.</span></h2>
+        <div class="story rv">
+          <div class="story-l">
+            <svg class="q-ic" viewBox="0 0 24 24"><path d="M6 17h3l2-4V7H5v6h3zM14 17h3l2-4V7h-6v6h3z" /></svg>
+            <p class="quote">Every mockup starts from your real screenshot and a device drawn from its published size, cutout and buttons. No logos, no stock frames, no guesswork.</p>
+            <div class="who"><i class="av">M</i><span><b>How Mockaa draws devices</b><small>Body size, corners, bezels and finish</small></span></div>
+          </div>
+          <div class="story-r">
+            <div class="sr-brand"><span class="sq light"></span>iPhone 17 Pro</div>
+            <p class="sr-sub">Phone · Apple · Cosmic Orange, Deep Blue, Silver</p>
+            <div class="sr-k"><b>71.9 mm</b><small>body width</small></div>
+            <div class="sr-k"><b>150 mm</b><small>body height</small></div>
+            <div class="sr-k"><b>3 colours</b><small>factory finishes</small></div>
+          </div>
+        </div>
+        <div class="minis">
+          <a class="mini rv" href="/app"><div class="mini-h"><b>App Store</b><span class="ws-chip">Phones</span></div><b class="big">6.9"</b><h4>Store screenshots on the latest iPhone</h4><span class="read">Open the editor<svg><use href="#i-arrow" /></svg></span></a>
+          <a class="mini rv" href="/app"><div class="mini-h"><b>Client pitch</b><span class="ws-chip">Laptops</span></div><b class="big">3 devices</b><h4>Show a client site on phone, tablet and laptop</h4><span class="read">Open the editor<svg><use href="#i-arrow" /></svg></span></a>
+          <a class="mini rv" href="/app"><div class="mini-h"><b>Launch post</b><span class="ws-chip">Any</span></div><b class="big">3x</b><h4>Crisp images for social and pitch decks</h4><span class="read">Open the editor<svg><use href="#i-arrow" /></svg></span></a>
+        </div>
+      </section>
+
+      <!-- PRIVACY (SECURITY) -->
+      <section class="sec boxed sec-split">
+        <div class="ss-l">
+          <p class="eyebrow rv">Privacy</p>
+          <h2 class="rv">Your screenshots.<br /><span>Your device.</span></h2>
+          <p class="lead rv">Private by design, without settings to manage.</p>
+          <div class="badges rv"><span><svg><use href="#i-shield" /></svg>No upload</span><span><svg><use href="#i-person" /></svg>No account</span><span><svg><use href="#i-image" /></svg>No watermark</span></div>
+        </div>
+        <div class="ss-r">
+          <div class="f rv"><span class="f-ic"><svg><use href="#i-shield" /></svg></span><i class="f-n">01</i><h4>Stays on your device</h4><p>Mockups are built in your browser or the Mac app, never on a server.</p></div>
+          <div class="f rv"><span class="f-ic"><svg><use href="#i-person" /></svg></span><i class="f-n">02</i><h4>No account</h4><p>Open the editor and start. There is nothing to sign up for.</p></div>
+          <div class="f rv"><span class="f-ic"><svg><use href="#i-eye-off" /></svg></span><i class="f-n">03</i><h4>No logos</h4><p>Devices are drawn without brand marks, so your product stays the focus.</p></div>
+          <div class="f rv"><span class="f-ic"><svg><use href="#i-lock" /></svg></span><i class="f-n">04</i><h4>Separate browser</h4><p>The Mac app keeps its capture logins apart from your own browser.</p></div>
+          <div class="f rv"><span class="f-ic"><svg><use href="#i-palette" /></svg></span><i class="f-n">05</i><h4>Local styles</h4><p>Saved styles live in your browser storage or the Mac app.</p></div>
+          <div class="f rv"><span class="f-ic"><svg><use href="#i-github" /></svg></span><i class="f-n">06</i><h4>Open releases</h4><p>Every Mac build is published on GitHub for you to download.</p></div>
+        </div>
+      </section>
+
+      <!-- PRICING -->
+      <section class="sec boxed center-sec" id="pricing">
+        <p class="eyebrow rv">Pricing</p>
+        <h2 class="rv">Simple plans.<br /><span>All of them free.</span></h2>
+        <div class="plans">
+          <div class="plan rv">
+            <h4>Web</h4>
+            <div class="price"><b>$0</b><span>/ forever</span></div>
+            <p class="for">In any browser, nothing to install.</p>
+            <a class="btn light block" href="/app">Open the editor</a>
+            <ul><li><svg><use href="#i-check" /></svg>All 163 devices</li><li><svg><use href="#i-check" /></svg>Angle presets and 3D</li><li><svg><use href="#i-check" /></svg>PNG and JPG up to 3x</li><li><svg><use href="#i-check" /></svg>Up to 3 devices per shot</li></ul>
+          </div>
+          <div class="plan pro rv">
+            <h4>Mac app<span class="pop">Most complete</span></h4>
+            <div class="price"><b>$0</b><span>/ forever</span></div>
+            <p class="for">Apple Silicon and Intel Macs.</p>
+            <a class="btn white block" href="https://github.com/zaane-co/mockaa-releases/releases/latest/download/Mockaa-0.1.0-arm64.dmg">Download for Apple Silicon</a>
+            <a class="alt" href="https://github.com/zaane-co/mockaa-releases/releases/latest/download/Mockaa-0.1.0-x64.dmg">Intel Mac? Download here</a>
+            <ul><li><svg><use href="#i-check" /></svg>Everything in Web</li><li><svg><use href="#i-check" /></svg>Live website capture</li><li><svg><use href="#i-check" /></svg>Full-page captures</li><li><svg><use href="#i-check" /></svg>Logins stay signed in</li><li><svg><use href="#i-check" /></svg>Native Mac window</li></ul>
+          </div>
+          <div class="plan rv">
+            <h4>iPhone and iPad</h4>
+            <div class="price"><b class="word">Free</b></div>
+            <p class="for">Add it to your Home Screen from Safari.</p>
+            <a class="btn dark block" href="/app">Open in Safari</a>
+            <ul><li><svg><use href="#i-check" /></svg>Opens full screen</li><li><svg><use href="#i-check" /></svg>All 163 devices</li><li><svg><use href="#i-check" /></svg>Upload from Photos</li><li><svg><use href="#i-check" /></svg>Save to Files</li></ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section class="sec boxed faq" id="faq">
+        <div class="faq-l">
+          <p class="eyebrow rv">FAQ</p>
+          <h2 class="rv">Questions,<br /><span>answered.</span></h2>
+          <p class="lead rv">Everything you need to know before you start.</p>
+          <a class="btn light sm rv" href="/app">Open the editor<svg><use href="#i-arrow" /></svg></a>
+        </div>
+        <div class="faq-r">
+          <details open><summary>What is Mockaa for?</summary><p>Putting your screenshots on real devices. Drop in an app or website screenshot, pick a phone, tablet, laptop, monitor or watch, set the angle and download a clean image for your site, store listing, pitch deck or social posts.</p></details>
+          <details><summary>Is it really free?</summary><p>Yes. The web version and the Mac app are both free, with no plans, credits or watermark.</p></details>
+          <details><summary>Do I need an account?</summary><p>No. Open the editor and start. There is nothing to sign up for.</p></details>
+          <details><summary>Which devices are included?</summary><p>163 models: 105 phones, 17 tablets, 17 laptops, 9 monitors and 15 watches, from Apple, Samsung, Google, Tecno, Infinix, itel, Xiaomi, OnePlus, Nothing and more.</p></details>
+          <details><summary>Why is website capture only in the Mac app?</summary><p>Browsers do not let one website take screenshots of another, to protect people's data. The Mac app has its own browser built in, so it can load a page at the device's size and capture it. In the browser, take a screenshot and upload it instead.</p></details>
+          <details><summary>Which Mac download do I need?</summary><p>Open the Apple menu and choose About This Mac. If it says Chip: Apple M, download the Apple Silicon version. If it says Processor: Intel, download the Intel version.</p></details>
+          <details><summary>My Mac says it can't check the app. What do I do?</summary><p>Mockaa is not yet signed with an Apple developer certificate. Open System Settings, then Privacy and Security, and choose Open Anyway next to Mockaa. You only need to do this once.</p></details>
+          <details><summary>Are my screenshots uploaded?</summary><p>No. Mockaa builds your mockup in your browser or in the Mac app. Your images are not sent to a server.</p></details>
+        </div>
+      </section>
+
+      <!-- GUIDES (RESOURCES) -->
+      <section class="sec boxed">
+        <p class="eyebrow rv">Guides</p>
+        <h2 class="rv">Ideas for your<br /><span>next launch.</span></h2>
+        <div class="res">
+          <a class="r rv" href="/app"><div class="r-art dk"><svg><use href="#i-phone" /></svg><span class="r-k">Phones</span><i class="pix"></i></div><h4>Make App Store screenshots</h4><p>Overhead or Front preset · 3x PNG</p></a>
+          <a class="r rv" href="/app"><div class="r-art dk"><svg><use href="#i-laptop" /></svg><span class="r-k">Clients</span><i class="pix"></i></div><h4>Show a site on three devices</h4><p>Phone, tablet and laptop · Desk preset</p></a>
+          <a class="r rv" href="#pricing"><div class="r-art"><svg><use href="#i-link" /></svg><span class="r-k">Mac app</span><i class="pix"></i></div><h4>Capture a live website</h4><p>Paste a link · full page or screen</p></a>
+        </div>
+      </section>
+
+      <!-- CTA -->
+      <section class="cta rv">
+        <canvas class="dither" data-dither="cta"></canvas>
+        <div class="cta-in">
+          <h2 class="light">Ready to show it<br />on every device?</h2>
+          <p>Drop a screenshot. Pick a device. Export in seconds.</p>
+          <a class="btn white" href="/app">Open the editor<svg><use href="#i-arrow" /></svg></a>
+          <small>No account required</small>
+        </div>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <div class="wrap rails dk-rails">
+        <div class="foot-top">
+          <div class="foot-brand">
+            <a class="logo light" href="/"><span class="logo-mark"><i></i><i></i><i></i><i></i></span>Mockaa</a>
+            <h3>Device mockups for<br />the screens you have.</h3>
+            <span class="status"><i></i>Version 0.1.0 · Free</span>
+          </div>
+          <div class="foot-cols">
+            <div><h6>Product</h6><a href="#product">Features</a><a href="#devices">Devices</a><a href="#pricing">Pricing</a><a href="/app">Editor</a></div>
+            <div><h6>Get Mockaa</h6><a href="/app">Browser</a><a href="https://github.com/zaane-co/mockaa-releases/releases/latest/download/Mockaa-0.1.0-arm64.dmg">Mac, Apple Silicon</a><a href="https://github.com/zaane-co/mockaa-releases/releases/latest/download/Mockaa-0.1.0-x64.dmg">Mac, Intel</a></div>
+            <div><h6>Company</h6><a href="https://zaane.co">Zaane</a><a href="https://github.com/zaane-co/mockaa-releases/releases">Releases</a><a href="#faq">FAQ</a></div>
+          </div>
+        </div>
+        <div class="wordmark" aria-hidden="true">MOCKAA</div>
+        <div class="foot-bot"><span>© 2026 Zaane. All rights reserved.</span><a href="https://github.com/zaane-co/mockaa-releases" aria-label="GitHub"><svg><use href="#i-github" /></svg></a></div>
       </div>
     </footer>
 
-    <script type="module" src="/src/landing.js"></script>
+    <script type="module" src="/src/home.js"></script>
   </body>
 </html>
