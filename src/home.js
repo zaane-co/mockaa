@@ -147,3 +147,20 @@ $$('[data-count]').forEach((el) => cio.observe(el))
 // faq: one open at a time
 const ds = $$('.faq-r details')
 ds.forEach((d) => d.addEventListener('toggle', () => d.open && ds.forEach((o) => o !== d && (o.open = false))))
+
+// hero word swap
+const sw = $('.swap-word')
+if (sw && !reduced) {
+  const words = sw.dataset.words.split('|'), span = sw.firstElementChild
+  let k = 0
+  setInterval(() => {
+    k = (k + 1) % words.length
+    sw.classList.add('out'); sw.style.setProperty('--u', 0)
+    setTimeout(() => {
+      span.textContent = words[k]
+      sw.classList.remove('out'); sw.classList.add('pre')
+      void sw.offsetWidth
+      sw.classList.remove('pre'); sw.style.setProperty('--u', 1)
+    }, 450)
+  }, 2200)
+}
