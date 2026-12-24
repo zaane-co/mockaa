@@ -2,6 +2,7 @@
   "name": "mockaa",
   "private": true,
   "version": "0.1.0",
+  "license": "MIT",
   "type": "module",
   "scripts": {
     "dev": "cross-env NODE_OPTIONS=--max-http-header-size=65536 vite",
